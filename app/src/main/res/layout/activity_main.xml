@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        style="@style/TextAppearance.App.Title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_screen"
+        android:layout_marginEnd="@dimen/margin_small"
+        android:text="@string/app_title"
+        app:layout_constraintBottom_toBottomOf="@id/btnAuthor"
+        app:layout_constraintEnd_toStartOf="@id/btnAuthor"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnAuthor" />
+
+    <!-- Кнопка перехода на экран автора -->
+    <ImageButton
+        android:id="@+id/btnAuthor"
+        style="@style/Widget.App.RoundIconButton"
+        android:layout_marginTop="@dimen/margin_screen"
+        android:layout_marginEnd="@dimen/margin_screen"
+        android:contentDescription="@string/cd_author_button"
+        android:src="@drawable/ic_info"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Арена: иконки игрока и компьютера -->
+    <LinearLayout
+        android:id="@+id/arena"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@id/choiceRow"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnAuthor">
+
+        <TextView
+            android:id="@+id/tvHint"
+            style="@style/TextAppearance.App.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_screen"
+            android:text="@string/hint_choose" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/margin_screen"
+            android:paddingEnd="@dimen/margin_screen">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TextAppearance.App.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/margin_small"
+                    android:text="@string/you" />
+
+                <FrameLayout style="@style/Widget.App.IconCard">
+
+                    <ImageView
+                        android:id="@+id/ivPlayer"
+                        style="@style/Widget.App.MoveIcon"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/cd_choice_icon"
+                        android:src="@drawable/ic_question" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/TextAppearance.App.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/versus" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/TextAppearance.App.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/margin_small"
+                    android:text="@string/computer" />
+
+                <FrameLayout style="@style/Widget.App.IconCard">
+
+                    <ImageView
+                        android:id="@+id/ivComputer"
+                        style="@style/Widget.App.MoveIcon"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/cd_choice_icon"
+                        android:src="@drawable/ic_question" />
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Появляется после первого раунда -->
+        <Button
+            android:id="@+id/btnReset"
+            style="@style/Widget.App.PrimaryButton"
+            android:layout_marginTop="24dp"
+            android:text="@string/btn_reset"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Три кнопки выбора игрока -->
+    <LinearLayout
+        android:id="@+id/choiceRow"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_small"
+        android:layout_marginEnd="@dimen/margin_small"
+        android:layout_marginBottom="@dimen/margin_screen"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@id/bottomPanel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <Button
+            android:id="@+id/btnRock"
+            style="@style/Widget.App.ChoiceButton"
+            android:drawableTop="@drawable/ic_rock"
+            android:text="@string/rock" />
+
+        <Button
+            android:id="@+id/btnScissors"
+            style="@style/Widget.App.ChoiceButton"
+            android:drawableTop="@drawable/ic_scissors"
+            android:text="@string/scissors" />
+
+        <Button
+            android:id="@+id/btnPaper"
+            style="@style/Widget.App.ChoiceButton"
+            android:drawableTop="@drawable/ic_paper"
+            android:text="@string/paper" />
+    </LinearLayout>
+
+    <!-- Нижняя панель: окрашивается в цвет результата -->
+    <LinearLayout
+        android:id="@+id/bottomPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_panel"
+        android:gravity="center"
+        android:minHeight="140dp"
+        android:orientation="vertical"
+        android:padding="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/tvResult"
+            style="@style/TextAppearance.App.Result"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/result_start" />
+
+        <TextView
+            android:id="@+id/tvScore"
+            style="@style/TextAppearance.App.OnPanel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_small" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

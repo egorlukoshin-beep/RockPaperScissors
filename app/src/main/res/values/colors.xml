@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="primary">#3F51B5</color>
+    <color name="primary_dark">#2C3A8C</color>
+    <color name="status_bar">#2C3A8C</color>
+    <color name="background">#F4F6FB</color>
+    <color name="stroke">#C9CFE3</color>
+    <color name="text_primary">#1F2937</color>
+    <color name="text_secondary">#6B7280</color>
+
+    <color name="result_neutral">#546E7A</color>
+    <color name="result_win">#2E7D32</color>
+    <color name="result_lose">#C62828</color>
+    <color name="result_draw">#EF8F00</color>
+
+    <color name="ripple">#33000000</color>
+</resources>

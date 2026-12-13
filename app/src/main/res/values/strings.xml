@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Камень, ножницы, бумага</string>
+    <string name="app_title">Камень · Ножницы · Бумага</string>
+
+    <!-- Игра -->
+    <string name="rock">Камень</string>
+    <string name="scissors">Ножницы</string>
+    <string name="paper">Бумага</string>
+    <string name="you">Вы</string>
+    <string name="computer">Компьютер</string>
+    <string name="versus">VS</string>
+    <string name="hint_choose">Сделайте выбор</string>
+    <string name="result_start">Ваш ход!</string>
+    <string name="result_win">Победа! 🎉</string>
+    <string name="result_lose">Поражение 😞</string>
+    <string name="result_draw">Ничья 🤝</string>
+    <string name="score_format">Победы: %1$d   Ничьи: %2$d   Поражения: %3$d</string>
+    <string name="btn_reset">Сбросить счёт</string>
+    <string name="cd_choice_icon">Выбранный вариант</string>
+    <string name="cd_author_button">Об авторе</string>
+
+    <!-- Экран автора. Замените значения на свои данные -->
+    <string name="author_title">Об авторе</string>
+    <string name="author_project_theme">Камень, ножницы, бумага</string>
+    <string name="author_student">Лукошин Егор</string>
+    <string name="author_group">408-ИС-23</string>
+    <string name="author_supervisor">Кусков Федор Витальевич</string>
+    <string name="author_info">Индивидуальный проект на тему «%1$s» по дисциплине «МДК.01.03. Разработка мобильных приложений». Проект подготовил студент %2$s группы %3$s. Руководитель проекта %4$s.</string>
+    <string name="cd_avatar">Фотография студента</string>
+    <string name="btn_back">Назад</string>
+</resources>
